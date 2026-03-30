@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>SELEÇÃO DE POLTRONAS - COMISSÃO DE TRANSPORTE DE IBIMIRIM</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -22,43 +22,266 @@
             --neon-orange: #ff9f4a;
             --dark-bg: #0a0e27;
             --card-bg: rgba(15, 25, 45, 0.7);
-            --seat-available: linear-gradient(135deg, #2c3e50, #3498db);
-            --seat-selected: linear-gradient(135deg, #00ff9d, #00d4ff);
-            --seat-occupied: linear-gradient(135deg, #e74c3c, #c0392b);
-            --seat-unavailable: linear-gradient(135deg, #95a5a6, #7f8c8d);
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            position: relative;
             overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.3) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: 0;
         }
 
         body.dark {
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
         }
 
-        body.dark::before {
-            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 157, 0.1) 0%, transparent 50%);
+        /* ============ AJUSTES PARA CELULAR ============ */
+        @media (max-width: 768px) {
+            .admin-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px;
+                gap: 8px;
+            }
+            
+            .admin-info {
+                justify-content: center;
+                font-size: 12px;
+            }
+            
+            .admin-bar div:last-child {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+            
+            .admin-bar button {
+                padding: 8px 12px;
+                font-size: 12px;
+                margin: 0;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .main-title h1 {
+                font-size: 18px;
+                line-height: 1.3;
+                padding: 0 10px;
+            }
+            
+            .main-title p {
+                font-size: 12px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .dashboard-card {
+                padding: 12px;
+            }
+            
+            .dashboard-card h4 {
+                font-size: 14px;
+            }
+
+            .floating-buttons {
+                bottom: 15px;
+                right: 15px;
+                gap: 8px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+
+            .buses-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .bus-card {
+                border-radius: 15px;
+            }
+            
+            .bus-header .bus-owner {
+                font-size: 20px;
+            }
+            
+            .bus-badge {
+                font-size: 10px;
+            }
+
+            .seats {
+                display: grid;
+                gap: 6px;
+            }
+            
+            .seats.normal {
+                grid-template-columns: repeat(4, 1fr) !important;
+            }
+            
+            .seats.compact {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+            
+            .seat {
+                padding: 8px 2px;
+                font-size: 11px;
+                min-height: 45px;
+            }
+            
+            .seat::before {
+                font-size: 12px;
+            }
+
+            .legend {
+                gap: 12px;
+                font-size: 10px;
+            }
+            
+            .legend-color {
+                width: 16px;
+                height: 16px;
+            }
+
+            .info {
+                padding: 10px;
+            }
+            
+            .info h4 {
+                font-size: 13px;
+            }
+            
+            input {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            button {
+                padding: 10px 12px;
+                font-size: 13px;
+                width: 100%;
+                margin: 4px 0;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons button {
+                width: 100%;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .stat-card {
+                font-size: 12px;
+                padding: 8px 12px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .stat-number {
+                font-size: 18px;
+            }
+
+            .passenger-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .passenger-card div:first-child {
+                width: 100%;
+            }
+            
+            .passenger-card button {
+                width: auto;
+                align-self: flex-end;
+            }
+
+            .passengers-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                width: 100%;
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .copy-area {
+                padding: 12px;
+            }
+            
+            .copy-area h3 {
+                font-size: 14px;
+            }
+            
+            .copy-text {
+                font-size: 11px;
+                max-height: 200px;
+            }
+
+            .footer {
+                padding: 12px;
+                font-size: 12px;
+            }
+            
+            .footer .girl {
+                font-size: 18px;
+            }
+            
+            .subtext {
+                font-size: 10px;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-height: 85vh;
+                padding: 15px;
+            }
+            
+            .modal-content.large {
+                width: 95%;
+            }
+            
+            .modal-header h2 {
+                font-size: 18px;
+            }
+            
+            .close-modal {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .message {
+                bottom: 15px;
+                left: 15px;
+                right: 15px;
+                font-size: 12px;
+                text-align: center;
+            }
+
+            canvas {
+                max-height: 180px !important;
+            }
         }
 
-        /* Barra de Admin - Glassmorphism */
+        /* ============ ESTILOS PRINCIPAIS ============ */
         .admin-bar {
-            background: rgba(10, 14, 39, 0.8);
+            background: rgba(10, 14, 39, 0.95);
             backdrop-filter: blur(10px);
             color: white;
             padding: 12px 25px;
@@ -86,11 +309,10 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.05); }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; transform: scale(1.02); }
         }
 
-        /* Botões flutuantes */
         .floating-buttons {
             position: fixed;
             bottom: 20px;
@@ -110,20 +332,18 @@
             justify-content: center;
             cursor: pointer;
             box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition: all 0.3s ease;
             font-size: 24px;
             border: none;
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(10px);
             color: white;
         }
 
         .float-btn:hover {
-            transform: scale(1.1) rotate(5deg);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            transform: scale(1.1);
         }
 
-        /* Modais Glassmorphism */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -154,10 +374,7 @@
             padding: 25px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-        }
-
-        body.dark .modal-content {
-            background: rgba(10, 14, 39, 0.95);
+            color: white;
         }
 
         .modal-content.large {
@@ -170,7 +387,7 @@
             align-items: center;
             margin-bottom: 20px;
             padding-bottom: 10px;
-            border-bottom: 2px solid var(--neon-blue);
+            border-bottom: 2px solid #00d4ff;
         }
 
         .close-modal {
@@ -180,11 +397,6 @@
             border-radius: 8px;
             cursor: pointer;
             color: white;
-            transition: transform 0.2s;
-        }
-
-        .close-modal:hover {
-            transform: scale(1.05);
         }
 
         @keyframes fadeIn {
@@ -192,7 +404,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Container principal */
         .container {
             max-width: 1600px;
             margin: 0 auto;
@@ -204,18 +415,6 @@
         .main-title {
             text-align: center;
             margin-bottom: 30px;
-            animation: slideDown 0.5s ease;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .main-title h1 {
@@ -225,7 +424,10 @@
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
-        /* Dashboard */
+        .main-title p {
+            color: rgba(255,255,255,0.8);
+        }
+
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -239,13 +441,8 @@
             border-radius: 20px;
             padding: 20px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: transform 0.3s;
             color: white;
-        }
-
-        .dashboard-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
         .occupation-bar {
@@ -256,31 +453,12 @@
         }
 
         .occupation-fill {
-            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            background: linear-gradient(90deg, #00ff9d, #00d4ff);
             height: 8px;
             border-radius: 4px;
             transition: width 0.5s ease;
-            position: relative;
-            overflow: hidden;
         }
 
-        .occupation-fill::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            animation: shimmer 2s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* Ônibus */
         .buses-container {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -294,49 +472,13 @@
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            animation: fadeInUp 0.6s ease;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .bus-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            border-color: rgba(0, 212, 255, 0.5);
+            transition: all 0.3s;
         }
 
         .bus-header {
             background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
             padding: 15px;
             text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .bus-header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-            animation: rotate 10s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
         }
 
         .bus-header .bus-owner {
@@ -345,8 +487,6 @@
             background: linear-gradient(135deg, #fff, #00d4ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            position: relative;
-            z-index: 1;
         }
 
         .bus-badge {
@@ -386,8 +526,7 @@
             cursor: pointer;
             font-weight: bold;
             font-size: 12px;
-            position: relative;
-            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition: all 0.2s;
             color: white;
             display: flex;
             align-items: center;
@@ -401,11 +540,6 @@
             opacity: 0.8;
         }
 
-        .seat:hover:not(.occupied):not(.unavailable) {
-            transform: scale(1.1);
-            box-shadow: 0 5px 15px rgba(0,212,255,0.4);
-        }
-
         .seat.selected {
             background: linear-gradient(135deg, #00ff9d, #00d4ff);
             animation: pulse 0.5s ease;
@@ -416,7 +550,6 @@
             background: linear-gradient(135deg, #e74c3c, #c0392b);
             cursor: not-allowed;
             opacity: 0.7;
-            filter: grayscale(0.2);
         }
 
         .seat.unavailable {
@@ -432,13 +565,13 @@
             margin: 15px 0;
             flex-wrap: wrap;
             font-size: 12px;
+            color: white;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
             gap: 5px;
-            color: white;
         }
 
         .legend-color {
@@ -452,11 +585,6 @@
             padding: 12px;
             background: rgba(255, 255, 255, 0.05);
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-        }
-
-        .info h4 {
             color: white;
         }
 
@@ -468,13 +596,6 @@
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.1);
             color: white;
-            transition: all 0.3s;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: var(--neon-blue);
-            box-shadow: 0 0 10px rgba(0,212,255,0.3);
         }
 
         input::placeholder {
@@ -489,13 +610,7 @@
             border-radius: 8px;
             cursor: pointer;
             font-weight: bold;
-            transition: all 0.3s;
-            margin: 5px;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+            transition: all 0.2s;
         }
 
         .btn-green { background: linear-gradient(135deg, #00ff9d, #00d4ff); }
@@ -508,11 +623,6 @@
             border-radius: 20px;
             padding: 20px;
             margin-top: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-        }
-
-        .passengers-section h2 {
             color: white;
         }
 
@@ -528,7 +638,6 @@
             padding: 10px 15px;
             border-radius: 10px;
             font-size: 14px;
-            color: white;
         }
 
         .stat-number {
@@ -550,13 +659,6 @@
             flex-wrap: wrap;
             gap: 10px;
             background: rgba(255, 255, 255, 0.03);
-            transition: all 0.3s;
-            color: white;
-        }
-
-        .passenger-card:hover {
-            transform: translateX(5px);
-            background: rgba(255, 255, 255, 0.08);
         }
 
         .delete-btn {
@@ -577,11 +679,6 @@
             background: rgba(15, 25, 45, 0.7);
             backdrop-filter: blur(10px);
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
-        }
-
-        .copy-area h3 {
             color: white;
         }
 
@@ -590,8 +687,7 @@
             padding: 15px;
             border-radius: 8px;
             font-family: 'Courier New', monospace;
-            font-size: 14px;
-            font-weight: bold;
+            font-size: 13px;
             white-space: pre-wrap;
             max-height: 300px;
             overflow-y: auto;
@@ -606,21 +702,24 @@
             border-radius: 8px;
             display: none;
             z-index: 2000;
-            animation: slideInLeft 0.3s ease-out;
             background: rgba(15, 25, 45, 0.95);
             backdrop-filter: blur(10px);
+            color: white;
+            border-left: 4px solid;
+        }
+
+        .message.success { border-left-color: #00ff9d; }
+        .message.error { border-left-color: #ff6b6b; }
+        .message.info { border-left-color: #00d4ff; }
+
+        .search-box {
+            width: 250px;
+            padding: 10px;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
             color: white;
         }
-
-        @keyframes slideInLeft {
-            from { transform: translateX(-100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        .message.success { border-left: 4px solid #00ff9d; }
-        .message.error { border-left: 4px solid #ff6b6b; }
-        .message.info { border-left: 4px solid #00d4ff; }
 
         .footer {
             text-align: center;
@@ -629,7 +728,6 @@
             background: rgba(10, 14, 39, 0.5);
             backdrop-filter: blur(10px);
             color: white;
-            font-weight: 600;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
         
@@ -648,33 +746,11 @@
         
         @keyframes wiggle {
             0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-3px) rotate(-2deg); }
-            50% { transform: translateY(-5px) rotate(2deg); }
-            75% { transform: translateY(-3px) rotate(-1deg); }
-        }
-
-        .search-box {
-            width: 250px;
-            padding: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-        }
-
-        .search-box::placeholder {
-            color: rgba(255, 255, 255, 0.5);
+            50% { transform: translateY(-3px) rotate(2deg); }
         }
 
         canvas {
             max-height: 200px;
-        }
-
-        @media (max-width: 1000px) {
-            .buses-container { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 700px) {
-            .buses-container { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -686,7 +762,7 @@
             <span class="admin-badge">⚠️ Você pode apagar reservas</span>
         </div>
         <div>
-            <button class="btn-orange" onclick="openAdminPanel()">⚙️ Painel Admin</button>
+            <button class="btn-orange" onclick="openAdminPanel()">⚙️ Painel</button>
             <button class="btn-green" onclick="exportBackup()">💾 Backup</button>
             <button class="btn-red" onclick="logoutAdmin()">🚪 Sair</button>
         </div>
@@ -694,8 +770,8 @@
 
     <!-- Botões Flutuantes -->
     <div class="floating-buttons">
-        <button class="float-btn btn-admin" onclick="openAdminLogin()">🔐</button>
-        <button class="float-btn btn-theme" onclick="toggleTheme()">🌓</button>
+        <button class="float-btn" onclick="openAdminLogin()" style="background: rgba(0,0,0,0.6);">🔐</button>
+        <button class="float-btn" onclick="toggleTheme()" style="background: rgba(0,0,0,0.6);">🌓</button>
     </div>
 
     <!-- Modais -->
@@ -703,9 +779,9 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2>🔐 Área do Administrador</h2>
-                <button class="close-modal" onclick="closeAdminLogin()">✕ Fechar</button>
+                <button class="close-modal" onclick="closeAdminLogin()">✕</button>
             </div>
-            <p>Digite a senha para acessar o modo administrador</p>
+            <p>Digite a senha para acessar</p>
             <input type="password" id="adminPassword" placeholder="Senha" style="margin: 15px 0;">
             <button onclick="verifyAdminLogin()" class="btn-green" style="width: 100%;">Entrar</button>
             <div id="adminLoginError" style="color: #ff6b6b; margin-top: 10px;"></div>
@@ -716,7 +792,7 @@
         <div class="modal-content large">
             <div class="modal-header">
                 <h2>⚙️ Painel do Administrador</h2>
-                <button class="close-modal" onclick="closeAdminPanel()">✕ Fechar</button>
+                <button class="close-modal" onclick="closeAdminPanel()">✕</button>
             </div>
             <div style="margin: 20px 0;">
                 <h3>⚠️ Ações de Exclusão</h3>
@@ -738,32 +814,25 @@
     <!-- Conteúdo Principal -->
     <div class="container">
         <div class="main-title">
-            <h1>SELEÇÃO DE POLTRONAS - COMISSÃO DE TRANSPORTE DE IBIMIRIM</h1>
-            <p>Sistema avançado de reserva de poltronas com tecnologia em tempo real</p>
+            <h1>SELEÇÃO DE POLTRONAS</h1>
+            <p>Comissão de Transporte de Ibimirir</p>
         </div>
 
-        <!-- Dashboard com Gráfico -->
         <div class="dashboard-grid" id="dashboardGrid"></div>
-
-        <!-- Ônibus -->
         <div class="buses-container" id="busesContainer"></div>
 
-        <!-- Lista de Passageiros -->
         <div class="passengers-section">
             <div class="passengers-header">
                 <h2>📋 LISTA DE PASSAGEIROS</h2>
-                <input type="text" id="searchPassenger" class="search-box" placeholder="🔍 Buscar por nome, telefone ou ônibus..." onkeyup="applyFilters()">
+                <input type="text" id="searchPassenger" class="search-box" placeholder="🔍 Buscar..." onkeyup="applyFilters()">
             </div>
-
             <div class="stats" id="stats"></div>
-
             <div class="action-buttons">
                 <button onclick="refreshAllLists()" class="btn-green">🔄 Atualizar</button>
                 <button onclick="copyCompleteList()" class="btn-orange">📋 Copiar Lista</button>
-                <button onclick="exportToExcel()" class="btn-green">📊 Exportar Excel</button>
+                <button onclick="exportToExcel()" class="btn-green">📊 Exportar</button>
                 <button onclick="printList()" class="btn-orange">🖨️ Imprimir</button>
             </div>
-            
             <div id="passengersList" class="passengers-list"></div>
         </div>
 
@@ -792,7 +861,6 @@
         let isAdminLogged = false;
         let chart = null;
         
-        // Assentos disponíveis
         const availableSeatsList = [1, 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59];
         const compactSeatsList = Array.from({length: 20}, (_, i) => i + 1);
         
@@ -814,47 +882,28 @@
         let selectedSeats = { maciel: new Set(), felipe: new Set(), robson: new Set(), compact: new Set() };
         
         // ============ FUNÇÕES DO SUPABASE ============
-        
         async function loadReservations() {
             try {
-                const { data, error } = await supabaseClient
-                    .from('reservations')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-                
-                if (error) {
-                    console.error('Erro Supabase:', error);
-                    showMessage('Erro ao carregar reservas: ' + error.message, 'error');
-                    return [];
-                }
+                const { data, error } = await supabaseClient.from('reservations').select('*').order('created_at', { ascending: false });
+                if (error) return [];
                 return data || [];
-            } catch (err) {
-                console.error('Erro de conexão:', err);
-                showMessage('Erro de conexão com o Supabase.', 'error');
-                return [];
-            }
+            } catch (err) { return []; }
         }
         
         async function loadBusData() {
             const reservations = await loadReservations();
-            
             for (let busId in buses) {
                 buses[busId].occupiedSeats.clear();
                 buses[busId].reservations = [];
             }
-            
             reservations.forEach(res => {
                 let busId = null;
                 if (res.bus_name === 'MACIEL') busId = 'maciel';
                 else if (res.bus_name === 'FELIPE') busId = 'felipe';
                 else if (res.bus_name === 'ROBSON') busId = 'robson';
                 else if (res.bus_name === 'VAGAS APERTADAS') busId = 'compact';
-                
                 if (busId && buses[busId]) {
-                    res.seats.forEach(seat => {
-                        buses[busId].occupiedSeats.add(seat);
-                    });
-                    
+                    res.seats.forEach(seat => buses[busId].occupiedSeats.add(seat));
                     buses[busId].reservations.push({
                         id: res.id,
                         passengerName: res.passenger_name,
@@ -865,42 +914,58 @@
                     });
                 }
             });
-            
             renderBuses();
             refreshAllLists();
             updateChart();
         }
         
+        // ============ FUNÇÃO DE SELEÇÃO - MODIFICADA: APENAS 1 POLTRONA ============
+        function toggleSeat(busId, num) {
+            // Verifica se a poltrona já está selecionada
+            if (selectedSeats[busId].has(num)) {
+                // Se já está selecionada, remove a seleção
+                selectedSeats[busId].delete(num);
+                showMessage(`Poltrona ${num} removida`, 'info');
+            } else {
+                // Se não está selecionada, limpa todas as seleções anteriores
+                if (selectedSeats[busId].size > 0) {
+                    // Remove todas as seleções anteriores
+                    selectedSeats[busId].clear();
+                    showMessage(`Apenas 1 poltrona por vez. Seleção anterior removida.`, 'info');
+                }
+                // Seleciona a nova poltrona
+                selectedSeats[busId].add(num);
+                showMessage(`Poltrona ${num} selecionada`, 'success');
+            }
+            updateDisplay(busId);
+        }
+        
+        // ============ FUNÇÃO DE RESERVA - MODIFICADA: APENAS 1 POLTRONA ============
         async function confirmReservation(busId) {
+            // Verifica se exatamente 1 poltrona foi selecionada
             if (selectedSeats[busId].size === 0) {
-                showMessage('Selecione pelo menos uma poltrona!', 'error');
+                showMessage('Selecione uma poltrona!', 'error');
+                return;
+            }
+            
+            if (selectedSeats[busId].size > 1) {
+                showMessage('Selecione apenas UMA poltrona por vez!', 'error');
                 return;
             }
             
             const name = document.getElementById(`name_${busId}`).value.trim();
             const phone = document.getElementById(`phone_${busId}`).value.trim();
             
-            if (!name) {
-                showMessage('Digite o nome do passageiro!', 'error');
-                return;
-            }
-            if (!phone) {
-                showMessage('Digite o telefone do passageiro!', 'error');
+            if (!name || !phone) {
+                showMessage('Preencha nome e telefone!', 'error');
                 return;
             }
             
             const seatsList = Array.from(selectedSeats[busId]).sort((a,b)=>a-b);
             
-            let conflict = false;
-            for (let seat of seatsList) {
-                if (buses[busId].occupiedSeats.has(seat)) {
-                    conflict = true;
-                    break;
-                }
-            }
-            
-            if (conflict) {
-                showMessage('⚠️ Alguma poltrona foi reservada por outra pessoa!', 'error');
+            // Verificar se a poltrona já está ocupada
+            if (buses[busId].occupiedSeats.has(seatsList[0])) {
+                showMessage(`⚠️ Poltrona ${seatsList[0]} já foi reservada por outra pessoa!`, 'error');
                 selectedSeats[busId].clear();
                 updateDisplay(busId);
                 await loadBusData();
@@ -924,200 +989,114 @@
                     return;
                 }
                 
-                showMessage(`✅ Reserva confirmada! Poltronas: ${seatsList.join(', ')}`, 'success');
+                showMessage(`✅ Reserva confirmada! Poltrona ${seatsList[0]} reservada para ${name.toUpperCase()}`, 'success');
                 
+                // Limpar seleção
                 selectedSeats[busId].clear();
                 document.getElementById(`name_${busId}`).value = '';
                 document.getElementById(`phone_${busId}`).value = '';
                 
+                // Recarregar dados
                 await loadBusData();
                 
             } catch (err) {
                 console.error('Erro de rede:', err);
-                showMessage('Erro de conexão.', 'error');
+                showMessage('Erro de conexão. Verifique sua internet.', 'error');
             }
         }
         
         function clearSelection(busId) {
-            selectedSeats[busId].clear();
-            updateDisplay(busId);
+            if (selectedSeats[busId].size > 0) {
+                selectedSeats[busId].clear();
+                updateDisplay(busId);
+                showMessage('Seleção limpa!', 'info');
+            }
+        }
+        
+        // ============ FUNÇÃO DE DISPLAY - MODIFICADA ============
+        function updateDisplay(busId) {
+            createSeats(busId);
+            const div = document.getElementById(`selectedSeats_${busId}`);
+            const seats = Array.from(selectedSeats[busId]).sort((a,b)=>a-b);
+            if (seats.length === 0) {
+                div.innerHTML = 'Nenhuma poltrona selecionada';
+            } else if (seats.length === 1) {
+                div.innerHTML = `✨ Poltrona selecionada: ${seats[0]} ✨`;
+            } else {
+                div.innerHTML = `⚠️ Selecione apenas UMA poltrona! Atual: ${seats.join(', ')}`;
+            }
         }
         
         async function deleteReservation(busName, id) {
-            if (!isAdminLogged) {
-                showMessage('Acesso negado! Faça login como administrador.', 'error');
-                return;
-            }
-            
-            try {
-                const { error } = await supabaseClient
-                    .from('reservations')
-                    .delete()
-                    .eq('id', id);
-                
-                if (error) {
-                    showMessage('Erro ao apagar reserva!', 'error');
-                } else {
-                    showMessage('Reserva removida com sucesso!', 'success');
-                    await loadBusData();
-                }
-            } catch (err) {
-                showMessage('Erro de conexão!', 'error');
-            }
+            if (!isAdminLogged) { showMessage('Acesso negado!', 'error'); return; }
+            try { await supabaseClient.from('reservations').delete().eq('id', id); await loadBusData(); showMessage('Reserva removida!', 'success'); } 
+            catch (err) { showMessage('Erro!', 'error'); }
         }
         
         async function clearBusReservations(busId) {
-            if (!isAdminLogged) {
-                showMessage('Acesso negado!', 'error');
-                return;
-            }
+            if (!isAdminLogged) return;
             const busName = buses[busId].name;
-            
             if (confirm(`Apagar TODAS as reservas do ônibus ${busName}?`)) {
-                try {
-                    const { error } = await supabaseClient
-                        .from('reservations')
-                        .delete()
-                        .eq('bus_name', busName);
-                    
-                    if (error) {
-                        showMessage('Erro ao apagar reservas!', 'error');
-                    } else {
-                        showMessage(`Todas as reservas do ônibus ${busName} foram removidas!`, 'success');
-                        await loadBusData();
-                    }
-                } catch (err) {
-                    showMessage('Erro de conexão!', 'error');
-                }
+                try { await supabaseClient.from('reservations').delete().eq('bus_name', busName); await loadBusData(); showMessage(`Reservas do ônibus ${busName} removidas!`, 'success'); } 
+                catch (err) { showMessage('Erro!', 'error'); }
             }
         }
         
         async function clearAllReservations() {
-            if (!isAdminLogged) {
-                showMessage('Acesso negado!', 'error');
-                return;
-            }
-            
-            if (confirm('⚠️ ATENÇÃO! Isso vai apagar TODAS as reservas. Confirmar?')) {
-                try {
-                    const { error } = await supabaseClient
-                        .from('reservations')
-                        .delete()
-                        .neq('id', 0);
-                    
-                    if (error) {
-                        showMessage('Erro ao apagar reservas!', 'error');
-                    } else {
-                        showMessage('Todas as reservas foram removidas!', 'success');
-                        await loadBusData();
-                    }
-                } catch (err) {
-                    showMessage('Erro de conexão!', 'error');
-                }
+            if (!isAdminLogged) return;
+            if (confirm('⚠️ APAGAR TODAS AS RESERVAS?')) {
+                try { await supabaseClient.from('reservations').delete().neq('id', 0); await loadBusData(); showMessage('Todas reservas removidas!', 'success'); } 
+                catch (err) { showMessage('Erro!', 'error'); }
             }
         }
-        
-        // ============ FUNÇÕES DE UI ============
         
         function createSeats(busId) {
             const container = document.getElementById(`seats_${busId}`);
             if (!container) return;
             container.innerHTML = '';
-            
             const bus = buses[busId];
             const seatNumbers = Array.from(bus.availableSeats).sort((a,b)=>a-b);
-            
             seatNumbers.forEach(num => {
                 const seat = document.createElement('div');
                 seat.className = 'seat';
                 seat.textContent = num;
-                
-                if (bus.occupiedSeats.has(num)) {
-                    seat.classList.add('occupied');
-                }
-                if (selectedSeats[busId].has(num)) {
-                    seat.classList.add('selected');
-                }
-                if (!bus.occupiedSeats.has(num)) {
-                    seat.onclick = () => toggleSeat(busId, num);
-                }
+                if (bus.occupiedSeats.has(num)) seat.classList.add('occupied');
+                if (selectedSeats[busId].has(num)) seat.classList.add('selected');
+                if (!bus.occupiedSeats.has(num)) seat.onclick = () => toggleSeat(busId, num);
                 container.appendChild(seat);
             });
         }
         
-        function toggleSeat(busId, num) {
-            if (selectedSeats[busId].has(num)) {
-                selectedSeats[busId].delete(num);
-            } else {
-                selectedSeats[busId].add(num);
-            }
-            updateDisplay(busId);
-        }
-        
-        function updateDisplay(busId) {
-            createSeats(busId);
-            const div = document.getElementById(`selectedSeats_${busId}`);
-            const seats = Array.from(selectedSeats[busId]).sort((a,b)=>a-b);
-            div.innerHTML = seats.length ? `✨ Poltronas: ${seats.join(', ')}` : 'Nenhuma poltrona selecionada';
-        }
-        
         function getAllReservations() {
             let all = [];
-            for (let busId in buses) {
-                all = [...all, ...buses[busId].reservations];
-            }
-            return all.sort((a, b) => new Date(b.date) - new Date(a.date));
+            for (let busId in buses) all = [...all, ...buses[busId].reservations];
+            return all.sort((a,b) => new Date(b.date) - new Date(a.date));
         }
         
-        function refreshAllLists() {
-            showPassengersList();
-            updateStats();
-            updateCopyText();
-            updateDashboard();
-        }
+        function refreshAllLists() { showPassengersList(); updateStats(); updateCopyText(); updateDashboard(); }
         
         function showPassengersList() {
             const all = getAllReservations();
             const searchTerm = document.getElementById('searchPassenger')?.value.toLowerCase() || '';
-            let filtered = all;
-            if (searchTerm) {
-                filtered = all.filter(r => 
-                    r.passengerName.toLowerCase().includes(searchTerm) || 
-                    r.passengerPhone.includes(searchTerm) ||
-                    r.bus.toLowerCase().includes(searchTerm)
-                );
-            }
+            let filtered = searchTerm ? all.filter(r => r.passengerName.toLowerCase().includes(searchTerm) || r.passengerPhone.includes(searchTerm) || r.bus.toLowerCase().includes(searchTerm)) : all;
             const listDiv = document.getElementById('passengersList');
-            if (filtered.length === 0) {
-                listDiv.innerHTML = '<p style="text-align:center;padding:20px;">Nenhum passageiro encontrado</p>';
-                return;
-            }
-            
+            if (filtered.length === 0) { listDiv.innerHTML = '<p style="text-align:center;padding:20px;">Nenhum passageiro</p>'; return; }
             listDiv.innerHTML = filtered.map(r => {
                 const deleteBtn = isAdminLogged ? `<button class="delete-btn" onclick="deleteReservation('${r.bus}', ${r.id})">🗑️</button>` : '';
-                return `<div class="passenger-card">
-                            <div>
-                                <strong>${r.passengerName}</strong><br>
-                                📞 ${r.passengerPhone}<br>
-                                🚌 ${r.bus} | 💺 ${r.seats.join(', ')}<br>
-                                📅 ${r.date}
-                            </div>
-                            ${deleteBtn}
-                        </div>`;
+                return `<div class="passenger-card"><div><strong>${r.passengerName}</strong><br>📞 ${r.passengerPhone}<br>🚌 ${r.bus} | 💺 ${r.seats.join(', ')}<br>📅 ${r.date}</div>${deleteBtn}</div>`;
             }).join('');
         }
         
         function updateStats() {
             const all = getAllReservations();
-            const unique = new Set();
-            all.forEach(r => unique.add(r.passengerName));
+            const unique = new Set(all.map(r => r.passengerName));
             document.getElementById('stats').innerHTML = `
-                <div class="stat-card">👥 Total Reservas: <span class="stat-number">${all.length}</span></div>
-                <div class="stat-card">👤 Pessoas Únicas: <span class="stat-number">${unique.size}</span></div>
-                <div class="stat-card">📌 Maciel: <span class="stat-number">${buses.maciel.reservations.length}</span></div>
-                <div class="stat-card">📌 Felipe: <span class="stat-number">${buses.felipe.reservations.length}</span></div>
-                <div class="stat-card">📌 Robson: <span class="stat-number">${buses.robson.reservations.length}</span></div>
-                <div class="stat-card">⚡ Vagas Apertadas: <span class="stat-number">${buses.compact.reservations.length}</span></div>
+                <div class="stat-card"><span>👥 Total:</span><span class="stat-number">${all.length}</span></div>
+                <div class="stat-card"><span>👤 Pessoas:</span><span class="stat-number">${unique.size}</span></div>
+                <div class="stat-card"><span>📌 Maciel:</span><span class="stat-number">${buses.maciel.reservations.length}</span></div>
+                <div class="stat-card"><span>📌 Felipe:</span><span class="stat-number">${buses.felipe.reservations.length}</span></div>
+                <div class="stat-card"><span>📌 Robson:</span><span class="stat-number">${buses.robson.reservations.length}</span></div>
+                <div class="stat-card"><span>⚡ Vagas:</span><span class="stat-number">${buses.compact.reservations.length}</span></div>
             `;
         }
         
@@ -1126,29 +1105,10 @@
             let totalOccupied = 0;
             for (let busId in buses) totalOccupied += buses[busId].occupiedSeats.size;
             const occupancyPercent = (totalOccupied / totalSeats * 100).toFixed(1);
-            
             document.getElementById('dashboardGrid').innerHTML = `
-                <div class="dashboard-card">
-                    <h4>📊 Ocupação Geral</h4>
-                    <div class="occupation-bar">
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
-                            <span>${totalOccupied} / ${totalSeats} poltronas</span>
-                            <span>${occupancyPercent}%</span>
-                        </div>
-                        <div class="occupation-fill" style="width: ${occupancyPercent}%"></div>
-                    </div>
-                </div>
-                <div class="dashboard-card">
-                    <h4>📌 Ocupação por Ônibus</h4>
-                    <div><strong>Maciel:</strong> ${buses.maciel.occupiedSeats.size} / ${availableSeatsList.length}</div>
-                    <div><strong>Felipe:</strong> ${buses.felipe.occupiedSeats.size} / ${availableSeatsList.length}</div>
-                    <div><strong>Robson:</strong> ${buses.robson.occupiedSeats.size} / ${availableSeatsList.length}</div>
-                    <div><strong>⚡ Vagas Apertadas:</strong> ${buses.compact.occupiedSeats.size} / 20</div>
-                </div>
-                <div class="dashboard-card">
-                    <h4>📈 Gráfico de Ocupação</h4>
-                    <canvas id="occupationChart" style="max-height: 200px;"></canvas>
-                </div>
+                <div class="dashboard-card"><h4>📊 Ocupação Geral</h4><div class="occupation-bar"><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span>${totalOccupied}/${totalSeats}</span><span>${occupancyPercent}%</span></div><div class="occupation-fill" style="width:${occupancyPercent}%"></div></div></div>
+                <div class="dashboard-card"><h4>📌 Ocupação</h4><div><strong>Maciel:</strong> ${buses.maciel.occupiedSeats.size}/${availableSeatsList.length}</div><div><strong>Felipe:</strong> ${buses.felipe.occupiedSeats.size}/${availableSeatsList.length}</div><div><strong>Robson:</strong> ${buses.robson.occupiedSeats.size}/${availableSeatsList.length}</div><div><strong>⚡ Vagas:</strong> ${buses.compact.occupiedSeats.size}/20</div></div>
+                <div class="dashboard-card"><h4>📈 Gráfico</h4><canvas id="occupationChart"></canvas></div>
             `;
             setTimeout(() => updateChart(), 100);
         }
@@ -1156,42 +1116,17 @@
         function updateChart() {
             const ctx = document.getElementById('occupationChart');
             if (!ctx) return;
-            
             if (chart) chart.destroy();
-            
             chart = new Chart(ctx, {
                 type: 'doughnut',
-                data: {
-                    labels: ['Maciel', 'Felipe', 'Robson', 'Vagas Apertadas'],
-                    datasets: [{
-                        data: [
-                            buses.maciel.occupiedSeats.size,
-                            buses.felipe.occupiedSeats.size,
-                            buses.robson.occupiedSeats.size,
-                            buses.compact.occupiedSeats.size
-                        ],
-                        backgroundColor: ['#ff9800', '#4caf50', '#2196f3', '#ff6b6b'],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            labels: { color: 'white' }
-                        }
-                    }
-                }
+                data: { labels: ['Maciel', 'Felipe', 'Robson', 'Vagas'], datasets: [{ data: [buses.maciel.occupiedSeats.size, buses.felipe.occupiedSeats.size, buses.robson.occupiedSeats.size, buses.compact.occupiedSeats.size], backgroundColor: ['#ff9800', '#4caf50', '#2196f3', '#ff6b6b'], borderWidth: 0 }] },
+                options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { labels: { color: 'white', font: { size: 10 } } } } }
             });
         }
         
         function updateCopyText() {
             const all = getAllReservations();
-            if (all.length === 0) {
-                document.getElementById('copyText').innerHTML = 'Nenhum passageiro cadastrado.';
-                return;
-            }
+            if (all.length === 0) { document.getElementById('copyText').innerHTML = 'Nenhum passageiro.'; return; }
             let text = `=${'='.repeat(60)}\nLISTA DE PASSAGEIROS\n${'='.repeat(60)}\n\n`;
             ['MACIEL', 'FELIPE', 'ROBSON', 'VAGAS APERTADAS'].forEach(bus => {
                 const busRes = all.filter(r => r.bus === bus);
@@ -1204,17 +1139,9 @@
             document.getElementById('copyText').innerHTML = text.replace(/\n/g, '<br>');
         }
         
-        function copyToClipboard() {
-            const text = document.getElementById('copyText').innerHTML.replace(/<br>/g, '\n');
-            navigator.clipboard.writeText(text);
-            showMessage('📋 Lista copiada para a área de transferência!', 'success');
-        }
-        
+        function copyToClipboard() { const text = document.getElementById('copyText').innerHTML.replace(/<br>/g, '\n'); navigator.clipboard.writeText(text); showMessage('📋 Lista copiada!', 'success'); }
         function copyCompleteList() { copyToClipboard(); }
-        
-        function applyFilters() {
-            showPassengersList();
-        }
+        function applyFilters() { showPassengersList(); }
         
         function exportToExcel() {
             const all = getAllReservations();
@@ -1222,68 +1149,33 @@
             let csv = "NOME,TELEFONE,ÔNIBUS,POLTRONAS,DATA\n";
             all.forEach(r => csv += `"${r.passengerName}","${r.passengerPhone}","${r.bus}","${r.seats.join('; ')}","${r.date}"\n`);
             const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `reservas_${new Date().toISOString().slice(0,10)}.csv`;
-            a.click();
-            showMessage('📊 Arquivo exportado com sucesso!', 'success');
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `reservas_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+            showMessage('📊 Exportado!', 'success');
         }
         
         function printList() {
             const all = getAllReservations();
             if (all.length === 0) { showMessage('Nenhuma reserva!', 'error'); return; }
-            let html = `<html><head><title>Lista de Passageiros</title><style>body{font-family:Arial;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px}th{background:#667eea;color:white}</style></head><body>
-            <h1>Lista de Passageiros</h1>
-            <p>Data: ${new Date().toLocaleString()}</p>
-            <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;">
-                <thead>
-                    <tr style="background:#667eea; color:white;"><th>#</th><th>NOME</th><th>TELEFONE</th><th>ÔNIBUS</th><th>POLTRONAS</th></tr>
-                </thead>
-                <tbody>`;
-            all.forEach((r, i) => html += `<tr><td>${i+1}</td><td>${r.passengerName}</td><td>${r.passengerPhone}</td><td>${r.bus}</td><td>${r.seats.join(', ')}</td></tr>`);
-            html += `</tbody></table><p>Total: ${all.length} passageiros</p></body></html>`;
-            const w = window.open('', '_blank');
-            w.document.write(html);
-            w.print();
+            let html = `<html><head><title>Lista</title><style>body{font-family:Arial;margin:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:8px}th{background:#667eea;color:white}</style></head><body><h1>Lista de Passageiros</h1><p>Data: ${new Date().toLocaleString()}</p> <table border="1" cellpadding="8" cellspacing="0" style="width:100%; border-collapse:collapse;"><thead><tr style="background:#667eea; color:white;"><th>#</th><th>NOME</th><th>TELEFONE</th><th>ÔNIBUS</th><th>POLTRONAS</th></tr></thead><tbody>`;
+            all.forEach((r, i) => html += ` <tr><td>${i+1}</td><td>${r.passengerName}</td><td>${r.passengerPhone}</td><td>${r.bus}</td><td>${r.seats.join(', ')}</td></tr>`);
+            html += `</tbody></table><p>Total: ${all.length}</p></body></html>`;
+            const w = window.open('', '_blank'); w.document.write(html); w.print();
         }
         
-        function exportBackup() {
-            const data = { reservations: getAllReservations() };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `backup_${new Date().toISOString().slice(0,19)}.json`;
-            a.click();
-            showMessage('💾 Backup exportado!', 'success');
-        }
+        function exportBackup() { const data = { reservations: getAllReservations() }; const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `backup_${new Date().toISOString().slice(0,19)}.json`; a.click(); showMessage('💾 Backup exportado!', 'success'); }
         
         function renderBuses() {
             const container = document.getElementById('busesContainer');
             container.innerHTML = '';
             ['maciel', 'felipe', 'robson', 'compact'].forEach(busId => {
                 const bus = buses[busId];
-                const seatClass = bus.type === 'compact' ? 'seats compact' : 'seats normal';
                 container.innerHTML += `
                     <div class="bus-card">
-                        <div class="bus-header">
-                            <div class="bus-owner">${bus.name}</div>
-                            <div class="bus-badge">${bus.type === 'compact' ? '⚡ 20 vagas apertadas' : '✨ 40 poltronas'}</div>
-                        </div>
+                        <div class="bus-header"><div class="bus-owner">${bus.name}</div><div class="bus-badge">${bus.type === 'compact' ? '⚡ 20 vagas' : '✨ 40 poltronas'}</div></div>
                         <div class="bus-content">
-                            <div class="legend">
-                                <div class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #2c3e50, #3498db);"></span> Disponível</div>
-                                <div class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #00ff9d, #00d4ff);"></span> Selecionada</div>
-                                <div class="legend-item"><span class="legend-color" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"></span> Ocupada</div>
-                            </div>
-                            <div id="seats_${busId}" class="${seatClass}"></div>
-                            <div class="info">
-                                <h4>📍 Poltronas selecionadas:</h4>
-                                <div id="selectedSeats_${busId}">Nenhuma</div>
-                                <input type="text" id="name_${busId}" placeholder="Nome completo">
-                                <input type="text" id="phone_${busId}" placeholder="Telefone (WhatsApp)">
-                                <button onclick="confirmReservation('${busId}')" class="btn-green">✅ Confirmar Reserva</button>
-                                <button onclick="clearSelection('${busId}')">🔄 Limpar Seleção</button>
-                            </div>
+                            <div class="legend"><div class="legend-item"><span class="legend-color" style="background:linear-gradient(135deg,#2c3e50,#3498db);"></span> Disponível</div><div class="legend-item"><span class="legend-color" style="background:linear-gradient(135deg,#00ff9d,#00d4ff);"></span> Selecionada</div><div class="legend-item"><span class="legend-color" style="background:linear-gradient(135deg,#e74c3c,#c0392b);"></span> Ocupada</div></div>
+                            <div id="seats_${busId}" class="seats ${bus.type === 'compact' ? 'compact' : 'normal'}"></div>
+                            <div class="info"><h4>📍 Poltrona selecionada:</h4><div id="selectedSeats_${busId}">Nenhuma</div><input type="text" id="name_${busId}" placeholder="Nome completo"><input type="text" id="phone_${busId}" placeholder="Telefone"><button onclick="confirmReservation('${busId}')" class="btn-green">✅ Confirmar</button><button onclick="clearSelection('${busId}')">🔄 Limpar</button></div>
                         </div>
                     </div>
                 `;
@@ -1292,93 +1184,22 @@
         }
         
         // ============ ADMIN ============
-        function openAdminLogin() {
-            document.getElementById('adminLoginModal').classList.add('active');
-            document.getElementById('adminPassword').value = '';
-            document.getElementById('adminLoginError').textContent = '';
-        }
-        
-        function closeAdminLogin() {
-            document.getElementById('adminLoginModal').classList.remove('active');
-        }
-        
+        function openAdminLogin() { document.getElementById('adminLoginModal').classList.add('active'); }
+        function closeAdminLogin() { document.getElementById('adminLoginModal').classList.remove('active'); }
         function verifyAdminLogin() {
-            const password = document.getElementById('adminPassword').value;
-            if (password === ADMIN_PASSWORD) {
-                isAdminLogged = true;
-                sessionStorage.setItem('adminLogged', 'true');
-                closeAdminLogin();
-                document.getElementById('adminBar').classList.add('active');
-                refreshAllLists();
-                showMessage('🔐 Modo Administrador ativado!', 'success');
-            } else {
-                document.getElementById('adminLoginError').textContent = 'Senha incorreta!';
-            }
+            if (document.getElementById('adminPassword').value === ADMIN_PASSWORD) {
+                isAdminLogged = true; sessionStorage.setItem('adminLogged', 'true'); closeAdminLogin(); document.getElementById('adminBar').classList.add('active'); refreshAllLists(); showMessage('🔐 Modo Admin ativado!', 'success');
+            } else { document.getElementById('adminLoginError').textContent = 'Senha incorreta!'; }
         }
+        function logoutAdmin() { isAdminLogged = false; sessionStorage.removeItem('adminLogged'); document.getElementById('adminBar').classList.remove('active'); refreshAllLists(); showMessage('Modo Admin desativado.', 'success'); }
+        function openAdminPanel() { if (!isAdminLogged) { openAdminLogin(); return; } const all = getAllReservations(); document.getElementById('adminReservationsList').innerHTML = all.map(r => `<div style="border:1px solid rgba(255,255,255,0.1);margin:10px;padding:10px;border-radius:8px;"><strong>${r.passengerName}</strong><br>📞 ${r.passengerPhone}<br>📌 ${r.bus} | 💺 ${r.seats.join(', ')}<br>📅 ${r.date}<br><button onclick="deleteReservation('${r.bus}', ${r.id})" style="background:#ff6b6b;margin-top:5px;">🗑️ Apagar</button></div>`).join('') || '<p>Nenhuma reserva</p>'; document.getElementById('adminPanelModal').classList.add('active'); }
+        function closeAdminPanel() { document.getElementById('adminPanelModal').classList.remove('active'); }
+        function toggleTheme() { document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); }
+        function loadTheme() { if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark'); }
+        function showMessage(text, type) { const msg = document.getElementById('message'); msg.textContent = text; msg.className = `message ${type}`; msg.style.display = 'block'; setTimeout(() => msg.style.display = 'none', 3000); }
+        function checkAdminSession() { if (sessionStorage.getItem('adminLogged') === 'true') { isAdminLogged = true; document.getElementById('adminBar').classList.add('active'); refreshAllLists(); } }
         
-        function logoutAdmin() {
-            isAdminLogged = false;
-            sessionStorage.removeItem('adminLogged');
-            document.getElementById('adminBar').classList.remove('active');
-            refreshAllLists();
-            showMessage('Modo Administrador desativado.', 'success');
-        }
-        
-        function openAdminPanel() {
-            if (!isAdminLogged) {
-                openAdminLogin();
-                return;
-            }
-            const all = getAllReservations();
-            document.getElementById('adminReservationsList').innerHTML = all.map(r => `
-                <div style="border:1px solid rgba(255,255,255,0.1);margin:10px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.05);color:white;">
-                    <strong>${r.passengerName}</strong><br>📞 ${r.passengerPhone}<br>📌 ${r.bus} | 💺 ${r.seats.join(', ')}<br>📅 ${r.date}<br>
-                    <button onclick="deleteReservation('${r.bus}', ${r.id})" style="background:#ff6b6b;margin-top:5px;">🗑️ Apagar</button>
-                </div>
-            `).join('') || '<p>Nenhuma reserva</p>';
-            document.getElementById('adminPanelModal').classList.add('active');
-        }
-        
-        function closeAdminPanel() {
-            document.getElementById('adminPanelModal').classList.remove('active');
-        }
-        
-        function toggleTheme() {
-            document.body.classList.toggle('dark');
-            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-        }
-        
-        function loadTheme() {
-            if (localStorage.getItem('theme') === 'dark') {
-                document.body.classList.add('dark');
-            }
-        }
-        
-        function showMessage(text, type) {
-            const msg = document.getElementById('message');
-            msg.textContent = text;
-            msg.className = `message ${type}`;
-            msg.style.display = 'block';
-            setTimeout(() => msg.style.display = 'none', 4000);
-        }
-        
-        function checkAdminSession() {
-            if (sessionStorage.getItem('adminLogged') === 'true') {
-                isAdminLogged = true;
-                document.getElementById('adminBar').classList.add('active');
-                refreshAllLists();
-            }
-        }
-        
-        // ============ INICIALIZAÇÃO ============
-        async function init() {
-            loadTheme();
-            await loadBusData();
-            checkAdminSession();
-            refreshAllLists();
-            showMessage('✅ Sistema conectado! Reservas em tempo real.', 'success');
-        }
-        
+        async function init() { loadTheme(); await loadBusData(); checkAdminSession(); refreshAllLists(); showMessage('✅ Sistema pronto! Selecione apenas 1 poltrona por vez.', 'success'); }
         init();
     </script>
 </body>
